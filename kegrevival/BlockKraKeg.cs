@@ -6,17 +6,10 @@ using Vintagestory.GameContent;
 
 namespace kegrevivedagain
 {
-    public class BlockKeg : BlockLiquidContainerTopOpened
+    public class BlockKraKeg : BlockLiquidContainerBase
     {
         public override float CapacityLitres => 50f;
-
-        protected override string meshRefsCacheKey => "kegMeshRefs";
-
-        protected override AssetLocation emptyShapeLoc => new AssetLocation("kegrevivedagain:shapes/block/wood/keg/empty.json");
-
-        protected override AssetLocation contentShapeLoc => new AssetLocation("kegrevivedagain:shapes/block/wood/keg/contents.json");
-
-        protected override float liquidMaxYTranslate => 7f / 16f;
+        public override bool CanDrinkFrom => false;
 
         public override void OnLoaded(ICoreAPI api) => base.OnLoaded(api);
 
@@ -27,7 +20,7 @@ namespace kegrevivedagain
           ItemStack byItemStack)
         {
             bool flag = base.DoPlaceBlock(world, byPlayer, blockSel, byItemStack);
-            if (flag && world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityKeg blockEntity)
+            if (flag && world.BlockAccessor.GetBlockEntity(blockSel.Position) is BlockEntityKraKeg blockEntity)
             {
                 BlockPos blockPos = blockSel.DidOffset ? blockSel.Position.AddCopy(blockSel.Face.Opposite) : blockSel.Position;
                 float num1 = (float)Math.Atan2(((EntityPos)((Entity)byPlayer.Entity).Pos).X - ((double)blockPos.X + blockSel.HitPosition.X), ((EntityPos)((Entity)byPlayer.Entity).Pos).Z - ((double)blockPos.Z + blockSel.HitPosition.Z));

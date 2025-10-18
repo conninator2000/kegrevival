@@ -7,8 +7,8 @@ namespace kegrevivedagain
         public override void Start(ICoreAPI api)
         {
             base.Start(api);
-            api.RegisterBlockClass("BlockKeg", typeof(BlockKeg));
-            api.RegisterBlockEntityClass("BlockKegEntity", typeof(BlockEntityKeg));
+            api.RegisterBlockClass("BlockKraKeg", typeof(BlockKraKeg));
+            api.RegisterBlockEntityClass("BlockKraKegEntity", typeof(BlockEntityKraKeg));
         }
     }
 }

@@ -1,21 +1,20 @@
 {
 	"code": "keg",
-	"class": "BlockKeg",
-	"entityclass": "BlockKegEntity",
-	"shape": { "base": "block/wood/keg/empty" },
+	"class": "BlockKraKeg",
+	"entityclass": "BlockKraKegEntity",
+	"shape": { "base": "block/wood/keg/kra-keg" },
 	"textures": {
 		"oak1": { "base": "oak1" },
 		"kegfacefront": { "base": "kegfacefront" },
-		"kegfacerear": { "base": "kegfacerear" }
+		"kegfacerear": { "base": "kegfacerear" },
+		"tap": { "base": "tap" },
+		"sides": { "base": "sides" }
 	},
 	"attributes": {
 		"canDrinkFrom": true,
 		"liquidContainerProps": {
 			"capacityLitres": 50,
 			"transferSizeLitres": 1,
-			"emptyShapeLoc": "block/wood/keg/keg",
-			"opaqueContentShapeLoc": "game:shapes/block/basic/nothing",
-			"liquidContentShapeLoc": "game:shapes/block/basic/nothing",
 			"liquidMaxYTranslate": 0.4375
 		}
 	},
