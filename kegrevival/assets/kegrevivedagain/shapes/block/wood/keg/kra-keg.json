@@ -8,7 +8,7 @@
 	"textureSizes": {
 	},
 	"textures": {
-		"face": "face",
+		"kegfacefront": "kegfacefront",
 		"tap": "tap",
 		"sides": "sides",
 		"oak1": "oak1",
@@ -138,7 +138,7 @@
 					"faces": {
 						"north": { "texture": "#null", "uv": [ 0.0, 0.0, 13.0, 13.0 ], "enabled": false },
 						"east": { "texture": "#null", "uv": [ 0.0, 0.0, 1.0, 13.0 ], "enabled": false },
-						"south": { "texture": "#face", "uv": [ 0.0, 0.0, 16.0, 16.0 ], "rotation": 90, "autoUv": false },
+						"south": { "texture": "#kegfacefront", "uv": [ 0.0, 0.0, 16.0, 16.0 ], "rotation": 90, "autoUv": false },
 						"west": { "texture": "#null", "uv": [ 0.0, 0.0, 1.0, 13.0 ], "enabled": false },
 						"up": { "texture": "#null", "uv": [ 0.0, 0.0, 13.0, 1.0 ], "enabled": false },
 						"down": { "texture": "#null", "uv": [ 0.0, 0.0, 13.0, 1.0 ], "enabled": false }
@@ -228,7 +228,7 @@
 					"faces": {
 						"north": { "texture": "#null", "uv": [ 0.0, 0.0, 13.0, 13.0 ], "enabled": false },
 						"east": { "texture": "#null", "uv": [ 0.0, 0.0, 1.0, 13.0 ], "enabled": false },
-						"south": { "texture": "#face", "uv": [ 0.0, 0.0, 16.0, 16.0 ], "rotation": 90, "autoUv": false },
+						"south": { "texture": "#kegfacefront", "uv": [ 0.0, 0.0, 16.0, 16.0 ], "rotation": 90, "autoUv": false },
 						"west": { "texture": "#null", "uv": [ 0.0, 0.0, 1.0, 13.0 ], "enabled": false },
 						"up": { "texture": "#null", "uv": [ 0.0, 0.0, 13.0, 1.0 ], "enabled": false },
 						"down": { "texture": "#null", "uv": [ 0.0, 0.0, 13.0, 1.0 ], "enabled": false }

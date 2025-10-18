@@ -9,16 +9,16 @@ using Vintagestory.GameContent;
 
 namespace kegrevivedagain
 {
-    public class BlockEntityKeg : BlockEntityLiquidContainer
+    public class BlockEntityKraKeg : BlockEntityLiquidContainer
     {
         private ICoreAPI api;
-        private MeshData currentMesh;
-        private BlockKeg ownBlock;
+        private BlockKraKeg ownBlock;
         public float MeshAngle;
+        private const float KEG_EFFICIENCY = 0.6f;
 
-        public override string InventoryClassName => "Keg";
+        public override string InventoryClassName => "keg";
 
-        public BlockEntityKeg()
+        public BlockEntityKraKeg()
         {
             this.inventory = new InventoryGeneric(1, (string)null, (ICoreAPI)null, (NewSlotDelegate)null);
             inventory.BaseWeight = 1.0f;
@@ -47,9 +47,8 @@ namespace kegrevivedagain
         {
             base.Initialize(api);
             this.api = api;
-            this.ownBlock = this.Block as BlockKeg;
+            this.ownBlock = this.Block as BlockKraKeg;
             if (api.Side != EnumAppSide.Client) return;
-            this.currentMesh = GenMesh();
             MarkDirty(true, (IPlayer)null);
 
             //Add the now private function to be called on each update (since Inventory_OnAquireTransitionSpeed has been deprecated grumble grumble)
@@ -61,8 +60,7 @@ namespace kegrevivedagain
           ItemStack stack,
           float baseMul)
         {
-            float kegMult = 0.6f;
-            return baseMul * kegMult;
+            return KEG_EFFICIENCY;
         }
 
         public override void OnBlockBroken(IPlayer byPlayer = null)
@@ -74,29 +72,16 @@ namespace kegrevivedagain
             base.OnBlockPlaced(byItemStack);
             if (api.Side != EnumAppSide.Client)
                 return;
-            currentMesh = GenMesh();
             MarkDirty(true, (IPlayer)null);
-        }
-
-        internal MeshData GenMesh()
-        {
-            if (ownBlock == null)
-                return (MeshData)null;
-            MeshData meshData = this.ownBlock.GenMesh(api as ICoreClientAPI, this.GetContent(), Pos);
-            if (meshData.CustomInts != null)
-            {
-                for (int index = 0; index < meshData.CustomInts.Count; ++index)
-                {
-                    meshData.CustomInts.Values[index] |= 134217728;
-                    meshData.CustomInts.Values[index] |= 67108864;
-                }
-            }
-            return meshData;
         }
 
         public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
         {
-            mesher?.AddMeshData(currentMesh?.Clone()?.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0.0f, MeshAngle, 0.0f), 1);
+            tesselator.TesselateBlock(Block, out MeshData mesh);
+            Vec3f rotationOrigin = new(0.5f, 0.5f, 0.5f);
+            mesh.Rotate(rotationOrigin, 0f, MeshAngle, 0f);
+            mesher.AddMeshData(mesh);
+
             return true;
         }
 
@@ -106,7 +91,6 @@ namespace kegrevivedagain
             MeshAngle = tree.GetFloat("meshAngle", MeshAngle);
             if (api == null || api.Side != EnumAppSide.Client)
                 return;
-            currentMesh = GenMesh();
             MarkDirty(true, null);
         }
 
