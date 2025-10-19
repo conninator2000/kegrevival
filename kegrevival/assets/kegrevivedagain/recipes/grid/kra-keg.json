@@ -6,5 +6,5 @@
 	},
 	width: 3,
 	height: 3,
-	output: { type: "block", code: "kra-keg" }
+	output: { type: "block", code: "kegrevivedagain:keg" }
 }
